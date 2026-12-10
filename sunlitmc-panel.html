@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>SunlitMC — Secure Admin</title>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="container nav-content">
+            <span class="brand"><span class="brand-mark"></span>Sunlit<span>MC</span></span>
+            <button type="button" id="lockBtn" class="btn-danger" style="display:none;">Lock Session</button>
+        </div>
+    </header>
+
+    <main class="container admin-wrap">
+        <!-- Token Login Box -->
+        <section id="loginBox" class="admin-box" style="max-width: 440px; margin: 40px auto;">
+            <span class="kicker">PROTECTED ACCESS</span>
+            <h2>Admin Login</h2>
+            <p class="card-sub">Authenticate using your GitHub Fine-Grained Token (Contents: Read &amp; Write). No credentials are stored on the site.</p>
+            <form id="loginForm" autocomplete="off">
+                <div class="field">
+                    <label>GitHub Username</label>
+                    <input type="text" id="ghUser" required>
+                </div>
+                <div class="field">
+                    <label>Repository Name</label>
+                    <input type="text" id="ghRepo" required>
+                </div>
+                <div class="field">
+                    <label>GitHub Personal Access Token</label>
+                    <input type="password" id="ghToken" required>
+                </div>
+                <small class="err" id="loginErr"></small>
+                <button type="submit" class="btn-primary" style="width:100%;">Unlock</button>
+            </form>
+        </section>
+
+        <!-- Editor Dashboard -->
+        <section id="editorBox" style="display:none;">
+            <div class="admin-box">
+                <span class="kicker">TOP BANNER (RIGHT TO LEFT)</span>
+                <h3>Moving Announcement Text</h3>
+                <label class="toggle-row">
+                    <input type="checkbox" id="tickerEnabled">
+                    <span>Enable Top Moving Banner on Main Site</span>
+                </label>
+                <div class="field">
+                    <label>Banner Message</label>
+                    <textarea id="tickerText" rows="2"></textarea>
+                </div>
+            </div>
+
+            <div class="admin-box">
+                <span class="kicker">SERVER &amp; LINKS</span>
+                <h3>Server Details</h3>
+                <div class="grid-2">
+                    <div class="field">
+                        <label>Java IP</label>
+                        <input type="text" id="javaIp">
+                    </div>
+                    <div class="field">
+                        <label>Bedrock IP</label>
+                        <input type="text" id="bedrockIp">
+                    </div>
+                    <div class="field">
+                        <label>Bedrock Port</label>
+                        <input type="text" id="bedrockPort">
+                    </div>
+                    <div class="field">
+                        <label>Version</label>
+                        <input type="text" id="version">
+                    </div>
+                    <div class="field">
+                        <label>Discord URL</label>
+                        <input type="url" id="discordUrl">
+                    </div>
+                    <div class="field">
+                        <label>YouTube URL</label>
+                        <input type="url" id="youtubeUrl">
+                    </div>
+                </div>
+            </div>
+
+            <div class="admin-box">
+                <span class="kicker">MAIN SITE NAMES</span>
+                <h3>Add, Edit or Remove Names</h3>
+                <div id="namesContainer"></div>
+                <button type="button" id="addNameBtn" class="btn-secondary" style="margin-top:6px;">+ Add Name</button>
+            </div>
+
+            <button type="button" id="saveBtn" class="btn-primary" style="width:100%; padding:14px;">Save &amp; Update Live Site</button>
+        </section>
+    </main>
+
+    <div class="toast" id="toast">Saved!</div>
+
+    <script>
+        let docData = null;
+        let fileSha = "";
+
+        const loginBox = document.getElementById("loginBox");
+        const editorBox = document.getElementById("editorBox");
+        const lockBtn = document.getElementById("lockBtn");
+        const loginErr = document.getElementById("loginErr");
+        const toast = document.getElementById("toast");
+
+        function notify(msg, error = false) {
+            toast.textContent = msg;
+            toast.style.background = error ? "#ef4444" : "#10b981";
+            toast.style.color = error ? "#fff" : "#052e16";
+            toast.classList.add("show");
+            setTimeout(() => toast.classList.remove("show"), 2800);
+        }
+
+        async function loadRepoData(user, repo, token) {
+            const apiUrl = `https://api.github.com/repos/${encodeURIComponent(user)}/${encodeURIComponent(repo)}/contents/data.json`;
+            const res = await fetch(apiUrl, {
+                headers: {
+                    "Authorization": `Bearer ${token}`,
+                    "Accept": "application/vnd.github+json"
+                }
+            });
+            if (!res.ok) throw new Error("Invalid GitHub credentials or token permission.");
+            const json = await res.json();
+            fileSha = json.sha;
+            const decoded = decodeURIComponent(escape(atob(json.content.replace(/\n/g, ""))));
+            docData = JSON.parse(decoded);
+            fillEditor();
+        }
+
+        document.getElementById("loginForm").addEventListener("submit", async (e) => {
+            e.preventDefault();
+            loginErr.textContent = "Checking...";
+            const user = document.getElementById("ghUser").value.trim();
+            const repo = document.getElementById("ghRepo").value.trim();
+            const token = document.getElementById("ghToken").value.trim();
+
+            try {
+                await loadRepoData(user, repo, token);
+                sessionStorage.setItem("smc_sess", JSON.stringify({ user, repo, token }));
+                loginBox.style.display = "none";
+                editorBox.style.display = "block";
+                lockBtn.style.display = "inline-flex";
+                loginErr.textContent = "";
+            } catch (err) {
+                loginErr.textContent = err.message;
+            }
+        });
+
+        lockBtn.addEventListener("click", () => {
+            sessionStorage.removeItem("smc_sess");
+            location.reload();
+        });
+
+        window.addEventListener("DOMContentLoaded", async () => {
+            const saved = sessionStorage.getItem("smc_sess");
+            if (saved) {
+                const { user, repo, token } = JSON.parse(saved);
+                try {
+                    await loadRepoData(user, repo, token);
+                    loginBox.style.display = "none";
+                    editorBox.style.display = "block";
+                    lockBtn.style.display = "inline-flex";
+                } catch {
+                    sessionStorage.removeItem("smc_sess");
+                }
+            }
+        });
+
+        function fillEditor() {
+            document.getElementById("tickerEnabled").checked = Boolean(docData.ticker && docData.ticker.enabled);
+            document.getElementById("tickerText").value = (docData.ticker && docData.ticker.text) || "";
+            document.getElementById("javaIp").value = docData.server.javaIp || "";
+            document.getElementById("bedrockIp").value = docData.server.bedrockIp || "";
+            document.getElementById("bedrockPort").value = docData.server.bedrockPort || "";
+            document.getElementById("version").value = docData.server.version || "";
+            document.getElementById("discordUrl").value = docData.server.discordUrl || "";
+            document.getElementById("youtubeUrl").value = docData.server.youtubeUrl || "";
+            renderNamesList();
+        }
+
+        function renderNamesList() {
+            const wrap = document.getElementById("namesContainer");
+            wrap.innerHTML = "";
+            if (!Array.isArray(docData.highlights)) docData.highlights = [];
+
+            docData.highlights.forEach((val, i) => {
+                const row = document.createElement("div");
+                row.className = "entry-row";
+
+                const input = document.createElement("input");
+                input.type = "text";
+                input.value = val;
+                input.addEventListener("input", (e) => {
+                    docData.highlights[i] = e.target.value;
+                });
+
+                const delBtn = document.createElement("button");
+                delBtn.type = "button";
+                delBtn.className = "btn-danger";
+                delBtn.textContent = "Remove";
+                delBtn.addEventListener("click", () => {
+                    docData.highlights.splice(i, 1);
+                    renderNamesList();
+                });
+
+                row.append(input, delBtn);
+                wrap.appendChild(row);
+            });
+        }
+
+        document.getElementById("addNameBtn").addEventListener("click", () => {
+            docData.highlights.push("");
+            renderNamesList();
+        });
+
+        document.getElementById("saveBtn").addEventListener("click", async () => {
+            const sess = JSON.parse(sessionStorage.getItem("smc_sess"));
+            if (!sess) return;
+
+            docData.ticker = {
+                enabled: document.getElementById("tickerEnabled").checked,
+                text: document.getElementById("tickerText").value
+            };
+            docData.server = {
+                javaIp: document.getElementById("javaIp").value.trim(),
+                bedrockIp: document.getElementById("bedrockIp").value.trim(),
+                bedrockPort: document.getElementById("bedrockPort").value.trim(),
+                version: document.getElementById("version").value.trim(),
+                discordUrl: document.getElementById("discordUrl").value.trim(),
+                youtubeUrl: document.getElementById("youtubeUrl").value.trim()
+            };
+            docData.highlights = docData.highlights.map(s => s.trim()).filter(Boolean);
+
+            const saveBtn = document.getElementById("saveBtn");
+            saveBtn.disabled = true;
+            saveBtn.textContent = "Saving...";
+
+            try {
+                const payload = btoa(unescape(encodeURIComponent(JSON.stringify(docData, null, 2))));
+                const apiUrl = `https://api.github.com/repos/${encodeURIComponent(sess.user)}/${encodeURIComponent(sess.repo)}/contents/data.json`;
+                const res = await fetch(apiUrl, {
+                    method: "PUT",
+                    headers: {
+                        "Authorization": `Bearer ${sess.token}`,
+                        "Accept": "application/vnd.github+json",
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        message: "Update SunlitMC configuration",
+                        content: payload,
+                        sha: fileSha
+                    })
+                });
+                if (!res.ok) throw new Error("Save failed. Check token write access.");
+                const out = await res.json();
+                fileSha = out.content.sha;
+                notify("Updated successfully!");
+            } catch (err) {
+                notify(err.message, true);
+            } finally {
+                saveBtn.disabled = false;
+                saveBtn.textContent = "Save & Update Live Site";
+            }
+        });
+    </script>
+</body>
+</html>

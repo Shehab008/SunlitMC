@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <title>SunlitMC — Official Minecraft Server</title>
+    <meta name="description" content="Join SunlitMC at play.sunlitmc.top (Java) or play.sunlitmc.top:3045 (Bedrock).">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Right-to-Left Moving Banner (Controlled from Admin Panel) -->
+    <div class="top-ticker" id="topTicker" style="display: none;">
+        <div class="ticker-track">
+            <span class="ticker-text" id="tickerTextPrimary"></span>
+            <span class="ticker-text" id="tickerTextSecondary" aria-hidden="true"></span>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="navbar">
+        <div class="container nav-content">
+            <a href="#" class="brand">
+                <span class="brand-mark"></span>
+                Sunlit<span>MC</span>
+            </a>
+
+            <nav class="nav-links" id="navLinks">
+                <a href="#join">Join Server</a>
+                <a href="#store-support">Store & Support</a>
+                <a href="#community">Credits</a>
+            </nav>
+
+            <div class="nav-socials">
+                <a id="navDiscordBtn" href="https://discord.gg/Rm5W3ntsa8" target="_blank" rel="noopener noreferrer" class="btn-sm-gold">Discord</a>
+                <a id="navYoutubeBtn" href="https://www.youtube.com/@SunlitMC" target="_blank" rel="noopener noreferrer" class="btn-sm-ghost">YouTube</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero & Join Details -->
+        <section id="join" class="hero">
+            <div class="container hero-layout">
+                <div class="hero-main">
+                    <span class="kicker">MINECRAFT NETWORK</span>
+                    <h1>Sunlit<span>MC</span></h1>
+                    <p class="hero-desc">
+                        A clean, reliable Minecraft server built and developed by <strong>Shozon</strong>. Hop in with Java or Bedrock and play with the community.
+                    </p>
+
+                    <div class="ip-list">
+                        <div class="ip-row">
+                            <div>
+                                <small>JAVA EDITION IP</small>
+                                <code id="javaIp">play.sunlitmc.top</code>
+                            </div>
+                            <button type="button" class="btn-copy" data-copy="java">Copy IP</button>
+                        </div>
+
+                        <div class="ip-row">
+                            <div>
+                                <small>BEDROCK EDITION (IP & PORT)</small>
+                                <code id="bedrockIp">play.sunlitmc.top:3045</code>
+                            </div>
+                            <button type="button" class="btn-copy" data-copy="bedrock">Copy Bedrock</button>
+                        </div>
+                    </div>
+
+                    <p class="meta-line">Supported Versions: <strong id="serverVersion">1.20.4 - 1.21+</strong></p>
+                </div>
+
+                <aside class="info-card">
+                    <h2>Quick Links</h2>
+                    <p class="card-sub">Connect with our community, watch updates, or get help anytime.</p>
+                    <div class="action-stack">
+                        <a id="cardDiscordLink" href="https://discord.gg/Rm5W3ntsa8" target="_blank" rel="noopener noreferrer" class="btn-primary">
+                            Join Official Discord ↗
+                        </a>
+                        <a id="cardYoutubeLink" href="https://www.youtube.com/@SunlitMC" target="_blank" rel="noopener noreferrer" class="btn-secondary">
+                            Visit YouTube (@SunlitMC) ↗
+                        </a>
+                    </div>
+                </aside>
+            </div>
+        </section>
+
+        <!-- Store, Ranks, Fly Time, Donation & Ticket Info -->
+        <section id="store-support" class="section">
+            <div class="container">
+                <div class="two-col">
+                    <div class="panel">
+                        <span class="kicker">STORE & DONATIONS</span>
+                        <h2>Ranks, Keys, Fly Time & Donations</h2>
+                        <p>
+                            If you want to buy a <strong>Rank</strong>, <strong>Key</strong>, <strong>Fly Time</strong>, or make a <strong>Donation</strong> to support the server, please visit our <strong>Store Channel</strong> inside the official Discord server.
+                        </p>
+                        <a id="storeDiscordBtn" href="https://discord.gg/Rm5W3ntsa8" target="_blank" rel="noopener noreferrer" class="btn-primary">
+                            Go to Discord Store Channel ↗
+                        </a>
+                    </div>
+
+                    <div class="panel">
+                        <span class="kicker">HELP & SUPPORT</span>
+                        <h2>Facing Any Issue?</h2>
+                        <p>
+                            If you face any problem in-game, have a question about a purchase or donation, or need assistance, please <strong>create a ticket on Discord</strong> so our team can help you directly.
+                        </p>
+                        <a id="ticketDiscordBtn" href="https://discord.gg/Rm5W3ntsa8" target="_blank" rel="noopener noreferrer" class="btn-secondary">
+                            Open Discord to Create a Ticket ↗
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Editable Names / Credits Section -->
+        <section id="community" class="section">
+            <div class="container">
+                <span class="kicker">SERVER CONTRIBUTORS</span>
+                <h2>Names & Supporters</h2>
+                <div class="name-grid" id="highlightsList"></div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer with Auto-Updating Bangladesh Year -->
+    <footer class="footer">
+        <div class="container footer-row">
+            <p class="footer-copy">
+                &copy; <span id="bdYear">2026</span> SunlitMC. All rights reserved.
+            </p>
+            <div class="footer-links">
+                <a id="footerDiscord" href="https://discord.gg/Rm5W3ntsa8" target="_blank" rel="noopener noreferrer">Discord</a>
+                <a id="footerYoutube" href="https://www.youtube.com/@SunlitMC" target="_blank" rel="noopener noreferrer">YouTube</a>
+            </div>
+        </div>
+    </footer>
+
+    <div class="toast" id="toast">Copied!</div>
+    <script src="app.js"></script>
+</body>
+</html>

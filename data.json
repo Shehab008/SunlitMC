@@ -1,0 +1,19 @@
+{
+  "ticker": {
+    "enabled": true,
+    "text": "Welcome to SunlitMC! Join via play.sunlitmc.top (Java) or play.sunlitmc.top:3045 (Bedrock) • Ranks, Keys, Fly Time & Donations available in our Discord Store Channel!"
+  },
+  "server": {
+    "javaIp": "play.sunlitmc.top",
+    "bedrockIp": "play.sunlitmc.top",
+    "bedrockPort": "3045",
+    "version": "1.20.4 - 1.21+",
+    "discordUrl": "https://discord.gg/Rm5W3ntsa8",
+    "youtubeUrl": "https://www.youtube.com/@SunlitMC"
+  },
+  "highlights": [
+    "Shozon — Founder & Developer",
+    "Supporter_One — Server Backer",
+    "Creator_Alpha — Community Promoter"
+  ]
+}
