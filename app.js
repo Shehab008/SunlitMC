@@ -6,7 +6,7 @@ document.addEventListener("DOMContentLoaded", () => {
     setupCopyActions();
 });
 
-// Automatically updates year based on Bangladesh Time (Asia/Dhaka)
+// (Asia/Dhaka)
 function setBangladeshYear() {
     const bdYearEl = document.getElementById("bdYear");
     if (!bdYearEl) return;
@@ -18,7 +18,7 @@ function setBangladeshYear() {
         });
         bdYearEl.textContent = bdFormatter.format(new Date());
     } catch {
-        // Fallback UTC+6 calculation if Intl timezone fails
+        
         const nowUtc = new Date();
         const bdTime = new Date(nowUtc.getTime() + 6 * 60 * 60 * 1000);
         bdYearEl.textContent = String(bdTime.getUTCFullYear());
@@ -50,12 +50,12 @@ function renderConfig(data) {
         tickerEl.style.display = "none";
     }
 
-    // 2. Server Details
+    
     document.getElementById("javaIp").textContent = data.server.javaIp;
     document.getElementById("bedrockIp").textContent = `${data.server.bedrockIp}:${data.server.bedrockPort}`;
     document.getElementById("serverVersion").textContent = data.server.version;
 
-    // 3. Social / Discord / YouTube Links
+    
     const linkIds = [
         "navDiscordBtn", "cardDiscordLink", "storeDiscordBtn", "ticketDiscordBtn", "footerDiscord"
     ];
@@ -70,7 +70,7 @@ function renderConfig(data) {
         if (el && data.server.youtubeUrl) el.href = data.server.youtubeUrl;
     });
 
-    // 4. Names / Contributors List
+    
     const listContainer = document.getElementById("highlightsList");
     listContainer.innerHTML = "";
     (data.highlights || []).forEach(entry => {
