@@ -1,6 +1,6 @@
 {
   "ticker": {
-    "enabled": false,
+    "enabled": true,
     "text": "Welcome to SunlitMC! Join via play.sunlitmc.top (Java) or play.sunlitmc.top:3045 (Bedrock) • Ranks, Keys, Fly Time & Donations available in our Discord Store Channel!"
   },
   "server": {
@@ -8,7 +8,7 @@
     "bedrockIp": "play.sunlitmc.top",
     "bedrockPort": "3045",
     "version": "1.21  - 26.3+",
-    "discordUrl": "https://discord.gg/Rm5W3ntsa8",
+    "discordUrl": "https://discord.gg/w8kBXFAR2a",
     "youtubeUrl": "https://www.youtube.com/@SunlitMC"
   },
   "highlights": [
