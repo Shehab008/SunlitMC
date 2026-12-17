@@ -7,7 +7,7 @@
     "title": "SunlitMC — Official Minecraft Server",
     "brandName": "SunlitMC",
     "heroBadge": "Online • Java & Bedrock Crossplay",
-    "ownerName": "Shozon",
+    "ownerName": "MD Shozon Ahamad",
     "heroTitle": "Welcome to SunlitMC",
     "heroSubtitle": "A crisp, lag-free Survival SMP experience built and developed by Shozon. Dive into economy, PvP & PvE, parkour, and community events.",
     "tags": [
@@ -61,31 +61,59 @@
   "storeItems": [
     {
       "name": "VIP Rank",
-      "quantity": "1x Permanent Rank",
-      "price": "$4.99",
-      "priceBdt": "৳550",
+      "quantity": "1x a Month",
+      "price": "$2.00",
+      "priceBdt": "৳250",
       "description": "4 Home sets, 30-min Fly Time, 1 OP Key & custom chat tag."
     },
     {
-      "name": "OP Crate Key",
-      "quantity": "1x Key",
-      "price": "$1.99",
-      "priceBdt": "৳220",
-      "description": "Unlock high-tier gear, tools, and rare in-game rewards."
+      "name": "OP Key",
+      "quantity": "10x Key",
+      "price": "$1.00",
+      "priceBdt": "৳125",
+      "description": "Unlock op crate."
     },
     {
-      "name": "Fly Time Pack",
-      "quantity": "60 Minutes",
-      "price": "$1.49",
-      "priceBdt": "৳160",
-      "description": "Extra flight time to build and explore smoothly."
+      "name": "Illegal Key",
+      "quantity": "1x",
+      "price": "$0.32",
+      "priceBdt": "৳40",
+      "description": "Unlock Illegal crate."
     },
     {
-      "name": "Server Donation",
-      "quantity": "1x Supporter Pack",
+      "name": "Illegal Key",
+      "quantity": "10x",
+      "price": "$2.40",
+      "priceBdt": "৳300",
+      "description": "Unlock Illegal crate."
+    },
+    {
+      "name": "Illegal Key",
+      "quantity": "15x",
+      "price": "$3.20",
+      "priceBdt": "৳400",
+      "description": "Unlock Illegal crate."
+    },
+    {
+      "name": "Donate",
+      "quantity": "Coffee Pack",
+      "price": "$1.00",
+      "priceBdt": "৳100",
+      "description": "Buy me a coffee to keep the server running smooth and lag-free."
+    },
+    {
+      "name": "Donate",
+      "quantity": "Snack Pack",
       "price": "$3.00",
-      "priceBdt": "৳330",
-      "description": "Directly supports hosting, anti-cheat, and community events."
+      "priceBdt": "৳300",
+      "description": "A quick snack boost for late-night server fixes, plugins, and events."
+    },
+    {
+      "name": "Donate",
+      "quantity": "Supporter Pack",
+      "price": "$5.00",
+      "priceBdt": "৳500",
+      "description": "Big support for hosting, anti-cheat protection, and community giveaways."
     }
   ],
   "joinSteps": {
@@ -103,8 +131,6 @@
     ]
   },
   "highlights": [
-    "Shozon — Owner & Developer",
-    "Active Builders & Traders",
-    "Daily Voters & Community Supporters"
+    "Shozon — Owner & Developer"
   ]
 }
