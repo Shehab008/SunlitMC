@@ -125,7 +125,7 @@ html, body {
     position: sticky;
     top: 0;
     z-index: 60;
-    background: rgba(6, 8, 13, 0.84);
+    background: rgba(6, 8, 13, 0.86);
     backdrop-filter: blur(18px);
     -webkit-backdrop-filter: blur(18px);
     border-bottom: 1px solid var(--border);
