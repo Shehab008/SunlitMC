@@ -1,15 +1,15 @@
 {
   "ticker": {
-    "enabled": true,
+    "enabled": false,
     "text": "SunlitMC is LIVE on 1.21.+! Vote daily for crate keys & open a ticket on Discord for store or support."
   },
   "site": {
     "title": "SunlitMC — Official Minecraft Server",
     "brandName": "SunlitMC",
     "heroBadge": "Online • Java & Bedrock Crossplay",
+    "ownerName": "Shozon",
     "heroTitle": "Welcome to SunlitMC",
     "heroSubtitle": "A crisp, lag-free Survival SMP experience built and developed by Shozon. Dive into economy, PvP & PvE, parkour, and community events.",
-    "ownerName": "Shozon",
     "tags": [
       "Survival",
       "SMP",
@@ -25,9 +25,9 @@
     "bedrockIp": "play.sunlitmc.top",
     "bedrockPort": "3045",
     "version": "1.21.+",
-    "discordUrl": "https://discord.gg/4Bb7ZrKVBk",
     "buyTicketUrl": "https://discord.com/channels/1567359173472157759/1582356305606221835",
     "supportTicketUrl": "https://discord.com/channels/1567359173472157759/1567360479486287992",
+    "discordUrl": "https://discord.gg/4Bb7ZrKVBk",
     "youtubeUrl": "https://www.youtube.com/@SunlitMC",
     "voteUrl": "https://minecraftservers.org/server/697483",
     "bannerUrl": "https://status.minecraftservers.org/forest/697483.png"
