@@ -1,7 +1,7 @@
 {
   "ticker": {
-    "enabled": false,
-    "text": "SunlitMC is LIVE on 1.21.+! Vote daily for crate keys & open a ticket on Discord for store or support."
+    "enabled": true,
+    "text": "Friendly reminder: Avoid scams and fake DMs. Use official SunlitMC Discord tickets for all store and support needs."
   },
   "site": {
     "title": "SunlitMC — Official Minecraft Server",
