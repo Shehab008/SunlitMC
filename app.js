@@ -1,7 +1,7 @@
 const DEFAULT_SITE_DATA = {
     ticker: {
         enabled: true,
-        text: "SunlitMC is LIVE on 1.21.11! Vote daily for crate keys & open a ticket on Discord for store or support."
+        text: "SunlitMC is LIVE on 1.21.+! Vote daily for crate keys & open a ticket on Discord for store or support."
     },
     site: {
         title: "SunlitMC — Official Minecraft Server",
@@ -24,7 +24,7 @@ const DEFAULT_SITE_DATA = {
         javaIp: "play.sunlitmc.top",
         bedrockIp: "play.sunlitmc.top",
         bedrockPort: "3045",
-        version: "1.21.11",
+        version: "1.21.+",
         discordUrl: "https://discord.gg/4Bb7ZrKVBk",
         buyTicketUrl: "https://discord.com/channels/1567359173472157759/1582356305606221835",
         supportTicketUrl: "https://discord.com/channels/1567359173472157759/1567360479486287992",
@@ -109,7 +109,6 @@ const DEFAULT_SITE_DATA = {
     ]
 };
 
-const STORAGE_KEY = "sunlitmc_site_data_v2";
 let siteData = null;
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -185,19 +184,13 @@ function mergeWithDefaults(raw) {
 }
 
 async function loadSiteConfig() {
-    let localData = null;
-    try {
-        const saved = localStorage.getItem(STORAGE_KEY);
-        if (saved) localData = JSON.parse(saved);
-    } catch {}
-
     try {
         const res = await fetch(`data.json?t=${Date.now()}`, { cache: "no-store" });
         if (!res.ok) throw new Error("data.json not found");
         const remoteData = await res.json();
-        siteData = mergeWithDefaults(localData || remoteData);
+        siteData = mergeWithDefaults(remoteData);
     } catch {
-        siteData = mergeWithDefaults(localData || DEFAULT_SITE_DATA);
+        siteData = mergeWithDefaults(DEFAULT_SITE_DATA);
     }
 
     renderConfig(siteData);
@@ -222,7 +215,6 @@ function escapeHtml(str) {
 }
 
 function renderConfig(data) {
-    // 0. Page Title & Brand
     if (data.site && data.site.title) {
         document.title = data.site.title;
     }
@@ -239,7 +231,6 @@ function renderConfig(data) {
         footerDisclaimer.textContent = data.site.footerNote;
     }
 
-    // 1. Top Ticker
     const tickerEl = document.getElementById("topTicker");
     const primaryEl = document.getElementById("tickerTextPrimary");
     const secondaryEl = document.getElementById("tickerTextSecondary");
@@ -253,7 +244,6 @@ function renderConfig(data) {
         tickerEl.style.display = "none";
     }
 
-    // 2. Hero Content & Tags
     const badgeEl = document.getElementById("heroBadgeText");
     if (badgeEl && data.site) {
         badgeEl.textContent = data.site.heroBadge || "Online • Java & Bedrock Crossplay";
@@ -294,7 +284,6 @@ function renderConfig(data) {
         });
     }
 
-    // 3. Server IPs & Version
     const javaFull = data.server.javaIp || DEFAULT_SITE_DATA.server.javaIp;
     const bedrockFull = `${data.server.bedrockIp || DEFAULT_SITE_DATA.server.bedrockIp}:${data.server.bedrockPort || DEFAULT_SITE_DATA.server.bedrockPort}`;
     const ver = data.server.version || DEFAULT_SITE_DATA.server.version;
@@ -307,7 +296,6 @@ function renderConfig(data) {
     document.querySelectorAll(".join-java-ip").forEach(el => { el.textContent = javaFull; });
     document.querySelectorAll(".join-bedrock-ip").forEach(el => { el.textContent = bedrockFull; });
 
-    // 4. Links
     const buyTicketUrl = data.server.buyTicketUrl || DEFAULT_SITE_DATA.server.buyTicketUrl;
     const supportTicketUrl = data.server.supportTicketUrl || DEFAULT_SITE_DATA.server.supportTicketUrl;
     const discordUrl = data.server.discordUrl || DEFAULT_SITE_DATA.server.discordUrl;
@@ -344,7 +332,6 @@ function renderConfig(data) {
         bannerImg.src = data.server.bannerUrl;
     }
 
-    // 5. Features
     const featuresContainer = document.getElementById("featuresList");
     if (featuresContainer) {
         featuresContainer.innerHTML = "";
@@ -363,7 +350,6 @@ function renderConfig(data) {
         });
     }
 
-    // 6. Store Items (Name, Quantity, USD & BDT Price, Description)
     const storeContainer = document.getElementById("storeItemsList");
     if (storeContainer) {
         storeContainer.innerHTML = "";
@@ -413,7 +399,6 @@ function renderConfig(data) {
         });
     }
 
-    // 7. Join Steps
     const javaStepsEl = document.getElementById("javaStepsList");
     if (javaStepsEl && data.joinSteps && Array.isArray(data.joinSteps.java)) {
         javaStepsEl.innerHTML = "";
@@ -434,7 +419,6 @@ function renderConfig(data) {
         });
     }
 
-    // 8. Highlights / Contributors
     const listContainer = document.getElementById("highlightsList");
     if (listContainer) {
         listContainer.innerHTML = "";
