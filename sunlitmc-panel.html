@@ -20,29 +20,26 @@
     </header>
 
     <main class="container admin-wrap">
-        <!-- Login or Local Mode Box -->
+        <!-- GitHub Token Login Box Only -->
         <section id="loginBox" class="admin-box" style="max-width: 500px; margin: 36px auto;">
             <span class="kicker">PROTECTED ACCESS</span>
             <h2>Admin Login</h2>
-            <p class="card-sub">Sign in with your GitHub Token to update <code>data.json</code> live, or open Local Browser Mode for instant editing.</p>
+            <p class="card-sub">Authenticate with a valid GitHub Personal Access Token to read and update <code>data.json</code>.</p>
             <form id="loginForm" autocomplete="off">
                 <div class="field">
                     <label>GitHub Username</label>
-                    <input type="text" id="ghUser" placeholder="e.g. shozon">
+                    <input type="text" id="ghUser" placeholder="e.g. Shehab008" required>
                 </div>
                 <div class="field">
                     <label>Repository Name</label>
-                    <input type="text" id="ghRepo" placeholder="e.g. SunlitMC">
+                    <input type="text" id="ghRepo" placeholder="e.g. SunlitMC" required>
                 </div>
                 <div class="field">
                     <label>GitHub Personal Access Token</label>
-                    <input type="password" id="ghToken" placeholder="github_pat_...">
+                    <input type="password" id="ghToken" placeholder="github_pat_..." required>
                 </div>
                 <small class="err" id="loginErr"></small>
-                <div style="display:flex; flex-direction:column; gap:10px;">
-                    <button type="submit" class="btn-primary" style="width:100%;">Unlock &amp; Sync with GitHub</button>
-                    <button type="button" id="localModeBtn" class="btn-secondary" style="width:100%;">Continue in Local Browser Mode</button>
-                </div>
+                <button type="submit" class="btn-primary" style="width:100%;">Unlock &amp; Sync with GitHub</button>
             </form>
         </section>
 
@@ -191,9 +188,8 @@
             </div>
 
             <div class="admin-actions-bar">
-                <button type="button" id="saveBtn" class="btn-primary" style="flex:1; min-width:220px; padding:14px;">Save &amp; Update Site</button>
+                <button type="button" id="saveBtn" class="btn-primary" style="flex:1; min-width:220px; padding:14px;">Save &amp; Push to GitHub</button>
                 <button type="button" id="exportJsonBtn" class="btn-secondary" style="padding:14px 18px;">Download data.json</button>
-                <button type="button" id="resetDefaultBtn" class="btn-danger" style="padding:14px 16px;">Reset Defaults</button>
             </div>
         </section>
     </main>
@@ -204,7 +200,7 @@
         const DEFAULT_DATA = {
             ticker: {
                 enabled: true,
-                text: "SunlitMC is LIVE on 1.21.11! Vote daily for crate keys & open a ticket on Discord for store or support."
+                text: "SunlitMC is LIVE on 1.21.+! Vote daily for crate keys & open a ticket on Discord for store or support."
             },
             site: {
                 title: "SunlitMC — Official Minecraft Server",
@@ -220,7 +216,7 @@
                 javaIp: "play.sunlitmc.top",
                 bedrockIp: "play.sunlitmc.top",
                 bedrockPort: "3045",
-                version: "1.21.11",
+                version: "1.21.+",
                 discordUrl: "https://discord.gg/4Bb7ZrKVBk",
                 buyTicketUrl: "https://discord.com/channels/1567359173472157759/1582356305606221835",
                 supportTicketUrl: "https://discord.com/channels/1567359173472157759/1567360479486287992",
@@ -229,60 +225,18 @@
                 bannerUrl: "https://status.minecraftservers.org/forest/697483.png"
             },
             features: [
-                {
-                    title: "Balanced Economy",
-                    description: "Trade with players, build shops, grind resources, and grow your wealth in a fair economy."
-                },
-                {
-                    title: "Survival SMP",
-                    description: "Explore a thriving survival world, build bases with friends, and progress at your own pace."
-                },
-                {
-                    title: "PvP & PvE Action",
-                    description: "Test your skills in competitive PvP or gear up to tackle PvE mobs and challenges."
-                },
-                {
-                    title: "Parkour Challenges",
-                    description: "Jump into fun parkour courses to test speed, timing, and precision."
-                },
-                {
-                    title: "Daily Quests & Keys",
-                    description: "Use /vote daily and complete quests to unlock rewards and crate keys."
-                },
-                {
-                    title: "Custom Ranks & Perks",
-                    description: "Stand out with custom tags, ranks, home slots, and fly time perks."
-                }
+                { title: "Balanced Economy", description: "Trade with players, build shops, grind resources, and grow your wealth in a fair economy." },
+                { title: "Survival SMP", description: "Explore a thriving survival world, build bases with friends, and progress at your own pace." },
+                { title: "PvP & PvE Action", description: "Test your skills in competitive PvP or gear up to tackle PvE mobs and challenges." },
+                { title: "Parkour Challenges", description: "Jump into fun parkour courses to test speed, timing, and precision." },
+                { title: "Daily Quests & Keys", description: "Use /vote daily and complete quests to unlock rewards and crate keys." },
+                { title: "Custom Ranks & Perks", description: "Stand out with custom tags, ranks, home slots, and fly time perks." }
             ],
             storeItems: [
-                {
-                    name: "VIP Rank",
-                    quantity: "1x Permanent Rank",
-                    price: "$4.99",
-                    priceBdt: "৳550",
-                    description: "4 Home sets, 30-min Fly Time, 1 OP Key & custom chat tag."
-                },
-                {
-                    name: "OP Crate Key",
-                    quantity: "1x Key",
-                    price: "$1.99",
-                    priceBdt: "৳220",
-                    description: "Unlock high-tier gear, tools, and rare in-game rewards."
-                },
-                {
-                    name: "Fly Time Pack",
-                    quantity: "60 Minutes",
-                    price: "$1.49",
-                    priceBdt: "৳160",
-                    description: "Extra flight time to build and explore smoothly."
-                },
-                {
-                    name: "Server Donation",
-                    quantity: "1x Supporter Pack",
-                    price: "$3.00",
-                    priceBdt: "৳330",
-                    description: "Directly supports hosting, anti-cheat, and community events."
-                }
+                { name: "VIP Rank", quantity: "1x Permanent Rank", price: "$4.99", priceBdt: "৳550", description: "4 Home sets, 30-min Fly Time, 1 OP Key & custom chat tag." },
+                { name: "OP Crate Key", quantity: "1x Key", price: "$1.99", priceBdt: "৳220", description: "Unlock high-tier gear, tools, and rare in-game rewards." },
+                { name: "Fly Time Pack", quantity: "60 Minutes", price: "$1.49", priceBdt: "৳160", description: "Extra flight time to build and explore smoothly." },
+                { name: "Server Donation", quantity: "1x Supporter Pack", price: "$3.00", priceBdt: "৳330", description: "Directly supports hosting, anti-cheat, and community events." }
             ],
             joinSteps: {
                 java: [
@@ -305,10 +259,8 @@
             ]
         };
 
-        const STORAGE_KEY = "sunlitmc_site_data_v2";
         let docData = null;
         let fileSha = "";
-        let isLocalMode = false;
 
         const loginBox = document.getElementById("loginBox");
         const editorBox = document.getElementById("editorBox");
@@ -357,12 +309,11 @@
                     "Accept": "application/vnd.github+json"
                 }
             });
-            if (!res.ok) throw new Error("Invalid GitHub credentials or token permission.");
+            if (!res.ok) throw new Error("Authentication failed. Check username, repo, and token write access.");
             const json = await res.json();
             fileSha = json.sha;
             const decoded = decodeURIComponent(escape(atob(json.content.replace(/\n/g, ""))));
             docData = normalizeDoc(JSON.parse(decoded));
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(docData));
             fillEditor();
         }
 
@@ -372,35 +323,15 @@
             lockBtn.style.display = "inline-flex";
         }
 
-        document.getElementById("localModeBtn").addEventListener("click", async () => {
-            isLocalMode = true;
-            sessionStorage.setItem("smc_local_mode", "1");
-            try {
-                const saved = localStorage.getItem(STORAGE_KEY);
-                if (saved) {
-                    docData = normalizeDoc(JSON.parse(saved));
-                } else {
-                    const res = await fetch(`data.json?t=${Date.now()}`);
-                    docData = normalizeDoc(res.ok ? await res.json() : DEFAULT_DATA);
-                }
-            } catch {
-                docData = normalizeDoc(DEFAULT_DATA);
-            }
-            fillEditor();
-            openEditorUI();
-        });
-
         document.getElementById("loginForm").addEventListener("submit", async (e) => {
             e.preventDefault();
-            loginErr.textContent = "Checking...";
+            loginErr.textContent = "Verifying GitHub token...";
             const user = document.getElementById("ghUser").value.trim();
             const repo = document.getElementById("ghRepo").value.trim();
             const token = document.getElementById("ghToken").value.trim();
 
             try {
                 await loadRepoData(user, repo, token);
-                isLocalMode = false;
-                sessionStorage.removeItem("smc_local_mode");
                 sessionStorage.setItem("smc_sess", JSON.stringify({ user, repo, token }));
                 openEditorUI();
                 loginErr.textContent = "";
@@ -411,25 +342,18 @@
 
         lockBtn.addEventListener("click", () => {
             sessionStorage.removeItem("smc_sess");
-            sessionStorage.removeItem("smc_local_mode");
             location.reload();
         });
 
         window.addEventListener("DOMContentLoaded", async () => {
             const saved = sessionStorage.getItem("smc_sess");
-            if (saved) {
+            if (!saved) return;
+            try {
                 const { user, repo, token } = JSON.parse(saved);
-                try {
-                    await loadRepoData(user, repo, token);
-                    openEditorUI();
-                    return;
-                } catch {
-                    sessionStorage.removeItem("smc_sess");
-                }
-            }
-
-            if (sessionStorage.getItem("smc_local_mode") === "1") {
-                document.getElementById("localModeBtn").click();
+                await loadRepoData(user, repo, token);
+                openEditorUI();
+            } catch {
+                sessionStorage.removeItem("smc_sess");
             }
         });
 
@@ -686,15 +610,13 @@
         }
 
         document.getElementById("saveBtn").addEventListener("click", async () => {
-            const updated = collectFormData();
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
-
             const sess = JSON.parse(sessionStorage.getItem("smc_sess") || "null");
-            if (isLocalMode || !sess) {
-                notify("Saved permanently in browser storage!");
+            if (!sess) {
+                notify("GitHub session missing. Please log in again.", true);
                 return;
             }
 
+            const updated = collectFormData();
             const saveBtn = document.getElementById("saveBtn");
             saveBtn.disabled = true;
             saveBtn.textContent = "Saving...";
@@ -718,12 +640,12 @@
                 if (!res.ok) throw new Error("Save failed. Check token write access.");
                 const out = await res.json();
                 fileSha = out.content.sha;
-                notify("Updated on GitHub & browser!");
+                notify("Updated data.json on GitHub!");
             } catch (err) {
-                notify(err.message + " (Saved locally)", true);
+                notify(err.message, true);
             } finally {
                 saveBtn.disabled = false;
-                saveBtn.textContent = "Save & Update Site";
+                saveBtn.textContent = "Save & Push to GitHub";
             }
         });
 
@@ -737,14 +659,6 @@
             a.click();
             URL.revokeObjectURL(url);
             notify("Downloaded data.json!");
-        });
-
-        document.getElementById("resetDefaultBtn").addEventListener("click", () => {
-            if (!confirm("Reset all fields to default values?")) return;
-            docData = normalizeDoc(DEFAULT_DATA);
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(docData));
-            fillEditor();
-            notify("Reset to default configuration.");
         });
     </script>
 </body>
