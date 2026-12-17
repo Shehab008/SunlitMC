@@ -4,44 +4,51 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex, nofollow">
-    <title>SunlitMC — Secure Admin</title>
+    <title>SunlitMC — Admin Control Panel</title>
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <header class="navbar">
         <div class="container nav-content">
-            <span class="brand"><span class="brand-mark"></span>Sunlit<span>MC</span></span>
-            <button type="button" id="lockBtn" class="btn-danger" style="display:none;">Lock Session</button>
+            <a href="index.html" class="brand"><span class="brand-mark"></span>Sunlit<span>MC</span></a>
+            <div style="display:flex; gap:10px; align-items:center;">
+                <a href="index.html" class="btn-sm-ghost">View Site</a>
+                <button type="button" id="lockBtn" class="btn-danger" style="display:none;">Lock Session</button>
+            </div>
         </div>
     </header>
 
     <main class="container admin-wrap">
-        <!-- Token Login Box -->
-        <section id="loginBox" class="admin-box" style="max-width: 440px; margin: 40px auto;">
+        <!-- Login or Local Mode Box -->
+        <section id="loginBox" class="admin-box" style="max-width: 500px; margin: 36px auto;">
             <span class="kicker">PROTECTED ACCESS</span>
             <h2>Admin Login</h2>
-            <p class="card-sub">Authenticate using your GitHub Fine-Grained Token (Contents: Read &amp; Write). No credentials are stored on the site.</p>
+            <p class="card-sub">Sign in with your GitHub Token to update <code>data.json</code> live, or open Local Browser Mode for instant editing.</p>
             <form id="loginForm" autocomplete="off">
                 <div class="field">
                     <label>GitHub Username</label>
-                    <input type="text" id="ghUser" required>
+                    <input type="text" id="ghUser" placeholder="e.g. shozon">
                 </div>
                 <div class="field">
                     <label>Repository Name</label>
-                    <input type="text" id="ghRepo" required>
+                    <input type="text" id="ghRepo" placeholder="e.g. SunlitMC">
                 </div>
                 <div class="field">
                     <label>GitHub Personal Access Token</label>
-                    <input type="password" id="ghToken" required>
+                    <input type="password" id="ghToken" placeholder="github_pat_...">
                 </div>
                 <small class="err" id="loginErr"></small>
-                <button type="submit" class="btn-primary" style="width:100%;">Unlock</button>
+                <div style="display:flex; flex-direction:column; gap:10px;">
+                    <button type="submit" class="btn-primary" style="width:100%;">Unlock &amp; Sync with GitHub</button>
+                    <button type="button" id="localModeBtn" class="btn-secondary" style="width:100%;">Continue in Local Browser Mode</button>
+                </div>
             </form>
         </section>
 
-        <!-- Editor Dashboard -->
+        <!-- Full Editor Dashboard -->
         <section id="editorBox" style="display:none;">
+            <!-- 1. Ticker -->
             <div class="admin-box">
                 <span class="kicker">TOP BANNER (RIGHT TO LEFT)</span>
                 <h3>Moving Announcement Text</h3>
@@ -55,9 +62,50 @@
                 </div>
             </div>
 
+            <!-- 2. Brand & Hero Text -->
             <div class="admin-box">
-                <span class="kicker">SERVER &amp; LINKS</span>
-                <h3>Server Details</h3>
+                <span class="kicker">BRANDING &amp; HERO</span>
+                <h3>Site Identity, Hero Text &amp; Tags</h3>
+                <div class="grid-2">
+                    <div class="field">
+                        <label>Browser Page Title</label>
+                        <input type="text" id="siteTitle">
+                    </div>
+                    <div class="field">
+                        <label>Brand Name</label>
+                        <input type="text" id="brandName">
+                    </div>
+                    <div class="field">
+                        <label>Hero Status Badge</label>
+                        <input type="text" id="heroBadge">
+                    </div>
+                    <div class="field">
+                        <label>Owner Name (Highlighted in Subtitle)</label>
+                        <input type="text" id="ownerName">
+                    </div>
+                </div>
+                <div class="field">
+                    <label>Hero Main Heading</label>
+                    <input type="text" id="heroTitle">
+                </div>
+                <div class="field">
+                    <label>Hero Subtitle Description</label>
+                    <textarea id="heroSubtitle" rows="2"></textarea>
+                </div>
+                <div class="field">
+                    <label>Server Tags (Comma separated)</label>
+                    <input type="text" id="siteTags" placeholder="Survival, SMP, Economy, PvE, PvP, Parkour">
+                </div>
+                <div class="field">
+                    <label>Footer Disclaimer Note</label>
+                    <input type="text" id="footerNote">
+                </div>
+            </div>
+
+            <!-- 3. Server & Links -->
+            <div class="admin-box">
+                <span class="kicker">SERVER &amp; CHANNELS</span>
+                <h3>IPs, Version, Banner &amp; Discord Links</h3>
                 <div class="grid-2">
                     <div class="field">
                         <label>Java IP</label>
@@ -72,36 +120,195 @@
                         <input type="text" id="bedrockPort">
                     </div>
                     <div class="field">
-                        <label>Version</label>
+                        <label>Supported Version</label>
                         <input type="text" id="version">
                     </div>
                     <div class="field">
-                        <label>Discord URL</label>
+                        <label>Buy Ticket Channel URL</label>
+                        <input type="url" id="buyTicketUrl">
+                    </div>
+                    <div class="field">
+                        <label>Support Ticket Channel URL</label>
+                        <input type="url" id="supportTicketUrl">
+                    </div>
+                    <div class="field">
+                        <label>Discord Invite URL</label>
                         <input type="url" id="discordUrl">
                     </div>
                     <div class="field">
                         <label>YouTube URL</label>
                         <input type="url" id="youtubeUrl">
                     </div>
+                    <div class="field">
+                        <label>Vote URL</label>
+                        <input type="url" id="voteUrl">
+                    </div>
+                    <div class="field">
+                        <label>Live Banner Image URL</label>
+                        <input type="url" id="bannerUrl">
+                    </div>
                 </div>
             </div>
 
+            <!-- 4. Features -->
+            <div class="admin-box">
+                <span class="kicker">SERVER FEATURES</span>
+                <h3>Feature Cards</h3>
+                <div id="featuresContainer"></div>
+                <button type="button" id="addFeatureBtn" class="btn-secondary" style="margin-top:8px;">+ Add Feature Card</button>
+            </div>
+
+            <!-- 5. Store Items -->
+            <div class="admin-box">
+                <span class="kicker">STORE ITEMS (NAME, AMOUNT, USD &amp; BDT PRICE)</span>
+                <h3>Ranks, Keys, Fly Time &amp; Donations</h3>
+                <div id="storeContainer"></div>
+                <button type="button" id="addStoreItemBtn" class="btn-secondary" style="margin-top:8px;">+ Add Store Item</button>
+            </div>
+
+            <!-- 6. How to Join Steps -->
+            <div class="admin-box">
+                <span class="kicker">HOW TO JOIN GUIDE</span>
+                <h3>Java &amp; Bedrock Steps</h3>
+                <div class="grid-2">
+                    <div class="field">
+                        <label>Java Steps (One step per line)</label>
+                        <textarea id="javaStepsInput" rows="5"></textarea>
+                    </div>
+                    <div class="field">
+                        <label>Bedrock Steps (One step per line)</label>
+                        <textarea id="bedrockStepsInput" rows="5"></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 7. Contributors -->
             <div class="admin-box">
                 <span class="kicker">MAIN SITE NAMES</span>
-                <h3>Add, Edit or Remove Names</h3>
+                <h3>Add, Edit or Remove Contributors</h3>
                 <div id="namesContainer"></div>
                 <button type="button" id="addNameBtn" class="btn-secondary" style="margin-top:6px;">+ Add Name</button>
             </div>
 
-            <button type="button" id="saveBtn" class="btn-primary" style="width:100%; padding:14px;">Save &amp; Update Live Site</button>
+            <div class="admin-actions-bar">
+                <button type="button" id="saveBtn" class="btn-primary" style="flex:1; min-width:220px; padding:14px;">Save &amp; Update Site</button>
+                <button type="button" id="exportJsonBtn" class="btn-secondary" style="padding:14px 18px;">Download data.json</button>
+                <button type="button" id="resetDefaultBtn" class="btn-danger" style="padding:14px 16px;">Reset Defaults</button>
+            </div>
         </section>
     </main>
 
     <div class="toast" id="toast">Saved!</div>
 
     <script>
+        const DEFAULT_DATA = {
+            ticker: {
+                enabled: true,
+                text: "SunlitMC is LIVE on 1.21.11! Vote daily for crate keys & open a ticket on Discord for store or support."
+            },
+            site: {
+                title: "SunlitMC — Official Minecraft Server",
+                brandName: "SunlitMC",
+                heroBadge: "Online • Java & Bedrock Crossplay",
+                heroTitle: "Welcome to SunlitMC",
+                heroSubtitle: "A crisp, lag-free Survival SMP experience built and developed by Shozon. Dive into economy, PvP & PvE, parkour, and community events.",
+                ownerName: "Shozon",
+                tags: ["Survival", "SMP", "Economy", "PvE", "PvP", "Parkour"],
+                footerNote: "Not affiliated with Mojang AB or Microsoft."
+            },
+            server: {
+                javaIp: "play.sunlitmc.top",
+                bedrockIp: "play.sunlitmc.top",
+                bedrockPort: "3045",
+                version: "1.21.11",
+                discordUrl: "https://discord.gg/4Bb7ZrKVBk",
+                buyTicketUrl: "https://discord.com/channels/1567359173472157759/1582356305606221835",
+                supportTicketUrl: "https://discord.com/channels/1567359173472157759/1567360479486287992",
+                youtubeUrl: "https://www.youtube.com/@SunlitMC",
+                voteUrl: "https://minecraftservers.org/server/697483",
+                bannerUrl: "https://status.minecraftservers.org/forest/697483.png"
+            },
+            features: [
+                {
+                    title: "Balanced Economy",
+                    description: "Trade with players, build shops, grind resources, and grow your wealth in a fair economy."
+                },
+                {
+                    title: "Survival SMP",
+                    description: "Explore a thriving survival world, build bases with friends, and progress at your own pace."
+                },
+                {
+                    title: "PvP & PvE Action",
+                    description: "Test your skills in competitive PvP or gear up to tackle PvE mobs and challenges."
+                },
+                {
+                    title: "Parkour Challenges",
+                    description: "Jump into fun parkour courses to test speed, timing, and precision."
+                },
+                {
+                    title: "Daily Quests & Keys",
+                    description: "Use /vote daily and complete quests to unlock rewards and crate keys."
+                },
+                {
+                    title: "Custom Ranks & Perks",
+                    description: "Stand out with custom tags, ranks, home slots, and fly time perks."
+                }
+            ],
+            storeItems: [
+                {
+                    name: "VIP Rank",
+                    quantity: "1x Permanent Rank",
+                    price: "$4.99",
+                    priceBdt: "৳550",
+                    description: "4 Home sets, 30-min Fly Time, 1 OP Key & custom chat tag."
+                },
+                {
+                    name: "OP Crate Key",
+                    quantity: "1x Key",
+                    price: "$1.99",
+                    priceBdt: "৳220",
+                    description: "Unlock high-tier gear, tools, and rare in-game rewards."
+                },
+                {
+                    name: "Fly Time Pack",
+                    quantity: "60 Minutes",
+                    price: "$1.49",
+                    priceBdt: "৳160",
+                    description: "Extra flight time to build and explore smoothly."
+                },
+                {
+                    name: "Server Donation",
+                    quantity: "1x Supporter Pack",
+                    price: "$3.00",
+                    priceBdt: "৳330",
+                    description: "Directly supports hosting, anti-cheat, and community events."
+                }
+            ],
+            joinSteps: {
+                java: [
+                    "Launch Minecraft Java Edition and select the supported version.",
+                    "Go to Multiplayer -> Add Server.",
+                    "Enter the Java server address and click Done.",
+                    "Double-click SunlitMC to jump right in!"
+                ],
+                bedrock: [
+                    "Open Minecraft Bedrock and tap Play.",
+                    "Switch to the Servers tab -> Add Server.",
+                    "Enter the Bedrock IP and Port carefully.",
+                    "Tap Save and join the server!"
+                ]
+            },
+            highlights: [
+                "Shozon — Owner & Developer",
+                "Active Builders & Traders",
+                "Daily Voters & Community Supporters"
+            ]
+        };
+
+        const STORAGE_KEY = "sunlitmc_site_data_v2";
         let docData = null;
         let fileSha = "";
+        let isLocalMode = false;
 
         const loginBox = document.getElementById("loginBox");
         const editorBox = document.getElementById("editorBox");
@@ -117,6 +324,31 @@
             setTimeout(() => toast.classList.remove("show"), 2800);
         }
 
+        function normalizeDoc(raw) {
+            const legacyTicket = raw && raw.server && raw.server.ticketUrl;
+            return {
+                ticker: { ...DEFAULT_DATA.ticker, ...(raw && raw.ticker ? raw.ticker : {}) },
+                site: {
+                    ...DEFAULT_DATA.site,
+                    ...(raw && raw.site ? raw.site : {}),
+                    tags: Array.isArray(raw && raw.site && raw.site.tags) ? [...raw.site.tags] : [...DEFAULT_DATA.site.tags]
+                },
+                server: {
+                    ...DEFAULT_DATA.server,
+                    ...(raw && raw.server ? raw.server : {}),
+                    buyTicketUrl: (raw && raw.server && raw.server.buyTicketUrl) || DEFAULT_DATA.server.buyTicketUrl,
+                    supportTicketUrl: (raw && raw.server && raw.server.supportTicketUrl) || legacyTicket || DEFAULT_DATA.server.supportTicketUrl
+                },
+                features: Array.isArray(raw && raw.features) ? raw.features.map(f => ({ ...f })) : JSON.parse(JSON.stringify(DEFAULT_DATA.features)),
+                storeItems: Array.isArray(raw && raw.storeItems) ? raw.storeItems.map(s => ({ ...s })) : JSON.parse(JSON.stringify(DEFAULT_DATA.storeItems)),
+                joinSteps: {
+                    java: Array.isArray(raw && raw.joinSteps && raw.joinSteps.java) ? [...raw.joinSteps.java] : [...DEFAULT_DATA.joinSteps.java],
+                    bedrock: Array.isArray(raw && raw.joinSteps && raw.joinSteps.bedrock) ? [...raw.joinSteps.bedrock] : [...DEFAULT_DATA.joinSteps.bedrock]
+                },
+                highlights: Array.isArray(raw && raw.highlights) ? [...raw.highlights] : [...DEFAULT_DATA.highlights]
+            };
+        }
+
         async function loadRepoData(user, repo, token) {
             const apiUrl = `https://api.github.com/repos/${encodeURIComponent(user)}/${encodeURIComponent(repo)}/contents/data.json`;
             const res = await fetch(apiUrl, {
@@ -129,9 +361,34 @@
             const json = await res.json();
             fileSha = json.sha;
             const decoded = decodeURIComponent(escape(atob(json.content.replace(/\n/g, ""))));
-            docData = JSON.parse(decoded);
+            docData = normalizeDoc(JSON.parse(decoded));
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(docData));
             fillEditor();
         }
+
+        function openEditorUI() {
+            loginBox.style.display = "none";
+            editorBox.style.display = "block";
+            lockBtn.style.display = "inline-flex";
+        }
+
+        document.getElementById("localModeBtn").addEventListener("click", async () => {
+            isLocalMode = true;
+            sessionStorage.setItem("smc_local_mode", "1");
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                if (saved) {
+                    docData = normalizeDoc(JSON.parse(saved));
+                } else {
+                    const res = await fetch(`data.json?t=${Date.now()}`);
+                    docData = normalizeDoc(res.ok ? await res.json() : DEFAULT_DATA);
+                }
+            } catch {
+                docData = normalizeDoc(DEFAULT_DATA);
+            }
+            fillEditor();
+            openEditorUI();
+        });
 
         document.getElementById("loginForm").addEventListener("submit", async (e) => {
             e.preventDefault();
@@ -142,10 +399,10 @@
 
             try {
                 await loadRepoData(user, repo, token);
+                isLocalMode = false;
+                sessionStorage.removeItem("smc_local_mode");
                 sessionStorage.setItem("smc_sess", JSON.stringify({ user, repo, token }));
-                loginBox.style.display = "none";
-                editorBox.style.display = "block";
-                lockBtn.style.display = "inline-flex";
+                openEditorUI();
                 loginErr.textContent = "";
             } catch (err) {
                 loginErr.textContent = err.message;
@@ -154,6 +411,7 @@
 
         lockBtn.addEventListener("click", () => {
             sessionStorage.removeItem("smc_sess");
+            sessionStorage.removeItem("smc_local_mode");
             location.reload();
         });
 
@@ -163,26 +421,184 @@
                 const { user, repo, token } = JSON.parse(saved);
                 try {
                     await loadRepoData(user, repo, token);
-                    loginBox.style.display = "none";
-                    editorBox.style.display = "block";
-                    lockBtn.style.display = "inline-flex";
+                    openEditorUI();
+                    return;
                 } catch {
                     sessionStorage.removeItem("smc_sess");
                 }
+            }
+
+            if (sessionStorage.getItem("smc_local_mode") === "1") {
+                document.getElementById("localModeBtn").click();
             }
         });
 
         function fillEditor() {
             document.getElementById("tickerEnabled").checked = Boolean(docData.ticker && docData.ticker.enabled);
             document.getElementById("tickerText").value = (docData.ticker && docData.ticker.text) || "";
+
+            document.getElementById("siteTitle").value = docData.site.title || "";
+            document.getElementById("brandName").value = docData.site.brandName || "";
+            document.getElementById("heroBadge").value = docData.site.heroBadge || "";
+            document.getElementById("ownerName").value = docData.site.ownerName || "";
+            document.getElementById("heroTitle").value = docData.site.heroTitle || "";
+            document.getElementById("heroSubtitle").value = docData.site.heroSubtitle || "";
+            document.getElementById("siteTags").value = (docData.site.tags || []).join(", ");
+            document.getElementById("footerNote").value = docData.site.footerNote || "";
+
             document.getElementById("javaIp").value = docData.server.javaIp || "";
             document.getElementById("bedrockIp").value = docData.server.bedrockIp || "";
             document.getElementById("bedrockPort").value = docData.server.bedrockPort || "";
             document.getElementById("version").value = docData.server.version || "";
+            document.getElementById("buyTicketUrl").value = docData.server.buyTicketUrl || "";
+            document.getElementById("supportTicketUrl").value = docData.server.supportTicketUrl || "";
             document.getElementById("discordUrl").value = docData.server.discordUrl || "";
             document.getElementById("youtubeUrl").value = docData.server.youtubeUrl || "";
+            document.getElementById("voteUrl").value = docData.server.voteUrl || "";
+            document.getElementById("bannerUrl").value = docData.server.bannerUrl || "";
+
+            document.getElementById("javaStepsInput").value = (docData.joinSteps.java || []).join("\n");
+            document.getElementById("bedrockStepsInput").value = (docData.joinSteps.bedrock || []).join("\n");
+
+            renderFeaturesList();
+            renderStoreList();
             renderNamesList();
         }
+
+        function renderFeaturesList() {
+            const wrap = document.getElementById("featuresContainer");
+            wrap.innerHTML = "";
+            if (!Array.isArray(docData.features)) docData.features = [];
+
+            docData.features.forEach((feat, idx) => {
+                const box = document.createElement("div");
+                box.className = "store-editor-card";
+
+                const grid = document.createElement("div");
+                grid.className = "grid-2";
+
+                const titleField = document.createElement("div");
+                titleField.className = "field";
+                titleField.innerHTML = `<label>Feature Title</label>`;
+                const titleInput = document.createElement("input");
+                titleInput.type = "text";
+                titleInput.value = feat.title || "";
+                titleInput.addEventListener("input", e => { docData.features[idx].title = e.target.value; });
+                titleField.appendChild(titleInput);
+
+                const descField = document.createElement("div");
+                descField.className = "field";
+                descField.innerHTML = `<label>Feature Description</label>`;
+                const descInput = document.createElement("input");
+                descInput.type = "text";
+                descInput.value = feat.description || "";
+                descInput.addEventListener("input", e => { docData.features[idx].description = e.target.value; });
+                descField.appendChild(descInput);
+
+                grid.append(titleField, descField);
+
+                const delBtn = document.createElement("button");
+                delBtn.type = "button";
+                delBtn.className = "btn-danger";
+                delBtn.textContent = "Remove Feature";
+                delBtn.addEventListener("click", () => {
+                    docData.features.splice(idx, 1);
+                    renderFeaturesList();
+                });
+
+                box.append(grid, delBtn);
+                wrap.appendChild(box);
+            });
+        }
+
+        document.getElementById("addFeatureBtn").addEventListener("click", () => {
+            docData.features.push({ title: "", description: "" });
+            renderFeaturesList();
+        });
+
+        function renderStoreList() {
+            const wrap = document.getElementById("storeContainer");
+            wrap.innerHTML = "";
+            if (!Array.isArray(docData.storeItems)) docData.storeItems = [];
+
+            docData.storeItems.forEach((item, idx) => {
+                const box = document.createElement("div");
+                box.className = "store-editor-card";
+
+                const grid = document.createElement("div");
+                grid.className = "grid-2";
+
+                const nameField = document.createElement("div");
+                nameField.className = "field";
+                nameField.innerHTML = `<label>Item Name</label>`;
+                const nameInput = document.createElement("input");
+                nameInput.type = "text";
+                nameInput.value = item.name || "";
+                nameInput.placeholder = "e.g. VIP Rank";
+                nameInput.addEventListener("input", e => { docData.storeItems[idx].name = e.target.value; });
+                nameField.appendChild(nameInput);
+
+                const qtyField = document.createElement("div");
+                qtyField.className = "field";
+                qtyField.innerHTML = `<label>Quantity / Amount</label>`;
+                const qtyInput = document.createElement("input");
+                qtyInput.type = "text";
+                qtyInput.value = item.quantity || "";
+                qtyInput.placeholder = "e.g. 1x Key or 60 Mins";
+                qtyInput.addEventListener("input", e => { docData.storeItems[idx].quantity = e.target.value; });
+                qtyField.appendChild(qtyInput);
+
+                const priceField = document.createElement("div");
+                priceField.className = "field";
+                priceField.innerHTML = `<label>Price (USD)</label>`;
+                const priceInput = document.createElement("input");
+                priceInput.type = "text";
+                priceInput.value = item.price || "";
+                priceInput.placeholder = "e.g. $4.99";
+                priceInput.addEventListener("input", e => { docData.storeItems[idx].price = e.target.value; });
+                priceField.appendChild(priceInput);
+
+                const bdtField = document.createElement("div");
+                bdtField.className = "field";
+                bdtField.innerHTML = `<label>Price (BDT / টাকা)</label>`;
+                const bdtInput = document.createElement("input");
+                bdtInput.type = "text";
+                bdtInput.value = item.priceBdt || "";
+                bdtInput.placeholder = "e.g. ৳550";
+                bdtInput.addEventListener("input", e => { docData.storeItems[idx].priceBdt = e.target.value; });
+                bdtField.appendChild(bdtInput);
+
+                const descField = document.createElement("div");
+                descField.className = "field";
+                descField.style.gridColumn = "1 / -1";
+                descField.innerHTML = `<label>Short Description</label>`;
+                const descInput = document.createElement("input");
+                descInput.type = "text";
+                descInput.value = item.description || "";
+                descInput.placeholder = "Perks or details";
+                descInput.addEventListener("input", e => { docData.storeItems[idx].description = e.target.value; });
+                descField.appendChild(descInput);
+
+                grid.append(nameField, qtyField, priceField, bdtField, descField);
+
+                const delBtn = document.createElement("button");
+                delBtn.type = "button";
+                delBtn.className = "btn-danger";
+                delBtn.textContent = "Remove Item";
+                delBtn.addEventListener("click", () => {
+                    docData.storeItems.splice(idx, 1);
+                    renderStoreList();
+                });
+
+                box.append(grid, delBtn);
+                wrap.appendChild(box);
+            });
+        }
+
+        document.getElementById("addStoreItemBtn").addEventListener("click", () => {
+            docData.storeItems.push({ name: "", quantity: "1x", price: "", priceBdt: "", description: "" });
+            renderStoreList();
+        });
 
         function renderNamesList() {
             const wrap = document.getElementById("namesContainer");
@@ -219,30 +635,72 @@
             renderNamesList();
         });
 
-        document.getElementById("saveBtn").addEventListener("click", async () => {
-            const sess = JSON.parse(sessionStorage.getItem("smc_sess"));
-            if (!sess) return;
-
+        function collectFormData() {
             docData.ticker = {
                 enabled: document.getElementById("tickerEnabled").checked,
                 text: document.getElementById("tickerText").value
+            };
+            docData.site = {
+                title: document.getElementById("siteTitle").value.trim(),
+                brandName: document.getElementById("brandName").value.trim() || "SunlitMC",
+                heroBadge: document.getElementById("heroBadge").value.trim(),
+                ownerName: document.getElementById("ownerName").value.trim(),
+                heroTitle: document.getElementById("heroTitle").value.trim(),
+                heroSubtitle: document.getElementById("heroSubtitle").value.trim(),
+                tags: document.getElementById("siteTags").value.split(",").map(t => t.trim()).filter(Boolean),
+                footerNote: document.getElementById("footerNote").value.trim()
             };
             docData.server = {
                 javaIp: document.getElementById("javaIp").value.trim(),
                 bedrockIp: document.getElementById("bedrockIp").value.trim(),
                 bedrockPort: document.getElementById("bedrockPort").value.trim(),
                 version: document.getElementById("version").value.trim(),
+                buyTicketUrl: document.getElementById("buyTicketUrl").value.trim(),
+                supportTicketUrl: document.getElementById("supportTicketUrl").value.trim(),
                 discordUrl: document.getElementById("discordUrl").value.trim(),
-                youtubeUrl: document.getElementById("youtubeUrl").value.trim()
+                youtubeUrl: document.getElementById("youtubeUrl").value.trim(),
+                voteUrl: document.getElementById("voteUrl").value.trim(),
+                bannerUrl: document.getElementById("bannerUrl").value.trim()
             };
-            docData.highlights = docData.highlights.map(s => s.trim()).filter(Boolean);
+            docData.features = (docData.features || [])
+                .map(f => ({
+                    title: (f.title || "").trim(),
+                    description: (f.description || "").trim()
+                }))
+                .filter(f => f.title || f.description);
+            docData.storeItems = (docData.storeItems || [])
+                .map(it => ({
+                    name: (it.name || "").trim(),
+                    quantity: (it.quantity || "").trim(),
+                    price: (it.price || "").trim(),
+                    priceBdt: (it.priceBdt || "").trim(),
+                    description: (it.description || "").trim()
+                }))
+                .filter(it => it.name || it.price || it.priceBdt);
+            docData.joinSteps = {
+                java: document.getElementById("javaStepsInput").value.split("\n").map(s => s.trim()).filter(Boolean),
+                bedrock: document.getElementById("bedrockStepsInput").value.split("\n").map(s => s.trim()).filter(Boolean)
+            };
+            docData.highlights = (docData.highlights || []).map(s => s.trim()).filter(Boolean);
+            return docData;
+        }
+
+        document.getElementById("saveBtn").addEventListener("click", async () => {
+            const updated = collectFormData();
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
+
+            const sess = JSON.parse(sessionStorage.getItem("smc_sess") || "null");
+            if (isLocalMode || !sess) {
+                notify("Saved permanently in browser storage!");
+                return;
+            }
 
             const saveBtn = document.getElementById("saveBtn");
             saveBtn.disabled = true;
             saveBtn.textContent = "Saving...";
 
             try {
-                const payload = btoa(unescape(encodeURIComponent(JSON.stringify(docData, null, 2))));
+                const payload = btoa(unescape(encodeURIComponent(JSON.stringify(updated, null, 2))));
                 const apiUrl = `https://api.github.com/repos/${encodeURIComponent(sess.user)}/${encodeURIComponent(sess.repo)}/contents/data.json`;
                 const res = await fetch(apiUrl, {
                     method: "PUT",
@@ -260,13 +718,33 @@
                 if (!res.ok) throw new Error("Save failed. Check token write access.");
                 const out = await res.json();
                 fileSha = out.content.sha;
-                notify("Updated successfully!");
+                notify("Updated on GitHub & browser!");
             } catch (err) {
-                notify(err.message, true);
+                notify(err.message + " (Saved locally)", true);
             } finally {
                 saveBtn.disabled = false;
-                saveBtn.textContent = "Save & Update Live Site";
+                saveBtn.textContent = "Save & Update Site";
             }
+        });
+
+        document.getElementById("exportJsonBtn").addEventListener("click", () => {
+            const updated = collectFormData();
+            const blob = new Blob([JSON.stringify(updated, null, 2)], { type: "application/json" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = "data.json";
+            a.click();
+            URL.revokeObjectURL(url);
+            notify("Downloaded data.json!");
+        });
+
+        document.getElementById("resetDefaultBtn").addEventListener("click", () => {
+            if (!confirm("Reset all fields to default values?")) return;
+            docData = normalizeDoc(DEFAULT_DATA);
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(docData));
+            fillEditor();
+            notify("Reset to default configuration.");
         });
     </script>
 </body>
