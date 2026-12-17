@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -15,7 +15,13 @@
 </head>
 <body>
 
-    
+    <div class="bg-effects" aria-hidden="true">
+        <div class="glow glow-1"></div>
+        <div class="glow glow-2"></div>
+        <div class="bg-grid"></div>
+    </div>
+
+    <!-- Top Moving Ticker -->
     <div class="top-ticker" id="topTicker" style="display: none;">
         <div class="ticker-track">
             <span class="ticker-text" id="tickerTextPrimary"></span>
@@ -23,121 +29,264 @@
         </div>
     </div>
 
-    
+    <!-- Responsive Navbar -->
     <header class="navbar">
         <div class="container nav-content">
-            <a href="#" class="brand">
+            <a href="#" class="brand" id="navBrandLink">
                 <span class="brand-mark"></span>
-                Sunlit<span>MC</span>
+                <span id="brandText">Sunlit<span>MC</span></span>
             </a>
 
-            <nav class="nav-links" id="navLinks">
+            <nav class="nav-links" id="navLinks" aria-label="Main Navigation">
                 <a href="#join">Join Server</a>
-                <a href="#store-support">Store & Support</a>
+                <a href="#live-status">Live Status</a>
+                <a href="#features">Features</a>
+                <a href="#store-support">Store &amp; Support</a>
                 <a href="#community">Credits</a>
             </nav>
 
             <div class="nav-socials">
-                <a id="navDiscordBtn" href="https://discord.gg/Rm5W3ntsa8" target="_blank" rel="noopener noreferrer" class="btn-sm-gold">Discord</a>
+                <a id="navVoteBtn" href="https://minecraftservers.org/server/697483" target="_blank" rel="noopener noreferrer" class="btn-sm-emerald">Vote</a>
+                <a id="navDiscordBtn" href="https://discord.gg/4Bb7ZrKVBk" target="_blank" rel="noopener noreferrer" class="btn-sm-gold">Discord</a>
                 <a id="navYoutubeBtn" href="https://www.youtube.com/@SunlitMC" target="_blank" rel="noopener noreferrer" class="btn-sm-ghost">YouTube</a>
+            </div>
+
+            <button type="button" class="menu-toggle" id="menuToggleBtn" aria-label="Toggle Menu" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+
+        <!-- Mobile Drawer -->
+        <div class="mobile-drawer" id="mobileDrawer">
+            <a href="#join" class="drawer-link">Join Server</a>
+            <a href="#live-status" class="drawer-link">Live Status</a>
+            <a href="#features" class="drawer-link">Features</a>
+            <a href="#store-support" class="drawer-link">Store &amp; Support</a>
+            <a href="#community" class="drawer-link">Credits</a>
+            <div class="drawer-actions">
+                <a id="drawerVoteBtn" href="https://minecraftservers.org/server/697483" target="_blank" rel="noopener noreferrer" class="btn-sm-emerald">Vote</a>
+                <a id="drawerDiscordBtn" href="https://discord.gg/4Bb7ZrKVBk" target="_blank" rel="noopener noreferrer" class="btn-sm-gold">Discord</a>
+                <a id="drawerYoutubeBtn" href="https://www.youtube.com/@SunlitMC" target="_blank" rel="noopener noreferrer" class="btn-sm-ghost">YouTube</a>
             </div>
         </div>
     </header>
 
     <main>
-        
+        <!-- Hero Section -->
         <section id="join" class="hero">
             <div class="container hero-layout">
                 <div class="hero-main">
-                    <span class="kicker">MINECRAFT NETWORK</span>
-                    <h1>Sunlit<span>MC</span></h1>
-                    <p class="hero-desc">
-                        A clean, reliable Minecraft server built and developed by <strong>Shozon</strong>. Hop in with Java or Bedrock and play with the community.
+                    <div class="status-pill">
+                        <span class="status-dot"></span>
+                        <span id="heroBadgeText">Online • Java &amp; Bedrock Crossplay</span>
+                    </div>
+
+                    <h1 id="heroHeading">Welcome to <br><span class="text-gradient">SunlitMC</span></h1>
+                    <p class="hero-desc" id="heroDescription">
+                        A crisp, lag-free Survival SMP experience built and developed by <strong>Shozon</strong>. Dive into economy, PvP &amp; PvE, parkour, and community events.
                     </p>
+
+                    <div class="tag-row" id="heroTagsList"></div>
 
                     <div class="ip-list">
                         <div class="ip-row">
-                            <div>
-                                <small>JAVA EDITION IP</small>
-                                <code id="javaIp">play.sunlitmc.top</code>
+                            <div class="ip-meta">
+                                <span class="badge badge-java">JAVA</span>
+                                <div>
+                                    <small>JAVA EDITION IP</small>
+                                    <code id="javaIp">play.sunlitmc.top</code>
+                                </div>
                             </div>
                             <button type="button" class="btn-copy" data-copy="java">Copy IP</button>
                         </div>
 
                         <div class="ip-row">
-                            <div>
-                                <small>BEDROCK EDITION (IP & PORT)</small>
-                                <code id="bedrockIp">play.sunlitmc.top:3045</code>
+                            <div class="ip-meta">
+                                <span class="badge badge-bedrock">BEDROCK</span>
+                                <div>
+                                    <small>BEDROCK IP &amp; PORT</small>
+                                    <code id="bedrockIp">play.sunlitmc.top:3045</code>
+                                </div>
                             </div>
-                            <button type="button" class="btn-copy" data-copy="bedrock">Copy Bedrock</button>
+                            <button type="button" class="btn-copy" data-copy="bedrock">Copy IP</button>
                         </div>
                     </div>
 
-                    <p class="meta-line">Supported Versions: <strong id="serverVersion">1.20.4 - 1.21+</strong></p>
+                    <p class="meta-line">
+                        Supported Version: <strong id="serverVersion">1.21.11</strong>
+                    </p>
                 </div>
 
+                <!-- Quick Links Card -->
                 <aside class="info-card">
-                    <h2>Quick Links</h2>
-                    <p class="card-sub">Connect with our community, watch updates, or get help anytime.</p>
+                    <div class="card-header">
+                        <span class="kicker">COMMUNITY HUB</span>
+                        <h2>Quick Links</h2>
+                        <p class="card-sub">Vote daily for crate keys, open a buy or support ticket, or join Discord.</p>
+                    </div>
                     <div class="action-stack">
-                        <a id="cardDiscordLink" href="https://discord.gg/Rm5W3ntsa8" target="_blank" rel="noopener noreferrer" class="btn-primary">
-                            Join Official Discord ↗
+                        <a id="cardVoteLink" href="https://minecraftservers.org/server/697483" target="_blank" rel="noopener noreferrer" class="btn-vote">
+                            <span>Vote for SunlitMC</span>
+                            <span class="arrow">★</span>
                         </a>
-                        <a id="cardYoutubeLink" href="https://www.youtube.com/@SunlitMC" target="_blank" rel="noopener noreferrer" class="btn-secondary">
-                            Visit YouTube (@SunlitMC) ↗
+                        <a id="cardBuyLink" href="https://discord.com/channels/1567359173472157759/1582356305606221835" target="_blank" rel="noopener noreferrer" class="btn-primary">
+                            <span>Buy Ticket (Store)</span>
+                            <span class="arrow">↗</span>
+                        </a>
+                        <a id="cardSupportLink" href="https://discord.com/channels/1567359173472157759/1567360479486287992" target="_blank" rel="noopener noreferrer" class="btn-secondary">
+                            <span>Support Ticket</span>
+                            <span class="arrow">↗</span>
+                        </a>
+                        <a id="cardDiscordLink" href="https://discord.gg/4Bb7ZrKVBk" target="_blank" rel="noopener noreferrer" class="btn-secondary">
+                            <span>Join Official Discord</span>
+                            <span class="arrow">↗</span>
                         </a>
                     </div>
                 </aside>
             </div>
         </section>
 
-        
-        <section id="store-support" class="section">
+        <!-- Live Dynamic Server Banner Section -->
+        <section id="live-status" class="section">
             <div class="container">
-                <div class="two-col">
-                    <div class="panel">
-                        <span class="kicker">STORE & DONATIONS</span>
-                        <h2>Ranks, Keys, Fly Time & Donations</h2>
+                <div class="banner-panel">
+                    <div class="banner-text">
+                        <span class="kicker">LIVE STATUS &amp; REWARDS</span>
+                        <h2>Track SunlitMC in Real Time</h2>
                         <p>
-                            If you want to buy a <strong>Rank</strong>, <strong>Key</strong>, <strong>Fly Time</strong>, or make a <strong>Donation</strong> to support the server, please visit our <strong>Store Channel</strong> inside the official Discord server.
+                            Click the live banner to see current server status, rank, and cast your daily vote for <strong>in-game Vote Keys</strong>.
                         </p>
-                        <a id="storeDiscordBtn" href="https://discord.gg/Rm5W3ntsa8" target="_blank" rel="noopener noreferrer" class="btn-primary">
-                            Go to Discord Store Channel ↗
-                        </a>
                     </div>
-
-                    <div class="panel">
-                        <span class="kicker">HELP & SUPPORT</span>
-                        <h2>Facing Any Issue?</h2>
-                        <p>
-                            If you face any problem in-game, have a question about a purchase or donation, or need assistance, please <strong>create a ticket on Discord</strong> so our team can help you directly.
-                        </p>
-                        <a id="ticketDiscordBtn" href="https://discord.gg/Rm5W3ntsa8" target="_blank" rel="noopener noreferrer" class="btn-secondary">
-                            Open Discord to Create a Ticket ↗
+                    <div class="banner-frame">
+                        <a id="bannerVoteLink" href="https://minecraftservers.org/server/697483" target="_blank" rel="noopener noreferrer" class="banner-link">
+                            <img id="liveBannerImg" src="https://status.minecraftservers.org/forest/697483.png" alt="SunlitMC Minecraft server" width="540" height="90">
                         </a>
                     </div>
                 </div>
             </div>
         </section>
 
-        
+        <!-- Server Features Section -->
+        <section id="features" class="section">
+            <div class="container">
+                <div class="section-head">
+                    <span class="kicker">WHY PLAY HERE</span>
+                    <h2>Server Features</h2>
+                </div>
+                <div class="feature-grid" id="featuresList"></div>
+            </div>
+        </section>
+
+        <!-- Store Items with Quantity, USD & BDT Price + Buy & Support Tickets -->
+        <section id="store-support" class="section">
+            <div class="container">
+                <div class="store-header-box">
+                    <div>
+                        <span class="kicker">SERVER STORE &amp; PRICING</span>
+                        <h2>Ranks, Keys, Fly Time &amp; Donations</h2>
+                        <p class="store-sub">
+                            To buy any item below, open a <strong>Buy Ticket</strong>; for any issue or help, open a <strong>Support Ticket</strong> on Discord.
+                        </p>
+                    </div>
+                    <a id="storeBuyBtn" href="https://discord.com/channels/1567359173472157759/1582356305606221835" target="_blank" rel="noopener noreferrer" class="btn-primary">
+                        Open Buy Ticket ↗
+                    </a>
+                </div>
+
+                <div class="store-grid" id="storeItemsList"></div>
+
+                <div class="two-col" style="margin-top: 22px;">
+                    <div class="panel panel-gold">
+                        <div>
+                            <span class="kicker">BUY &amp; ORDERS</span>
+                            <h2>Want to Buy Something?</h2>
+                            <p>
+                                To buy a <strong>Rank</strong>, <strong>Key</strong>, <strong>Fly Time</strong>, or make a <strong>Donation</strong>, open a ticket in our <strong>Buy Channel</strong> with your in-game username and item details.
+                            </p>
+                        </div>
+                        <a id="orderBuyBtn" href="https://discord.com/channels/1567359173472157759/1582356305606221835" target="_blank" rel="noopener noreferrer" class="btn-primary">
+                            Go to Buy Channel ↗
+                        </a>
+                    </div>
+
+                    <div class="panel panel-blue">
+                        <div>
+                            <span class="kicker">SUPPORT &amp; ISSUE REPORT</span>
+                            <h2>Facing Any Issue?</h2>
+                            <p>
+                                If you face any problem in-game, have a question, or need assistance, open a ticket in our <strong>Support Channel</strong> so our team can help you directly.
+                            </p>
+                        </div>
+                        <a id="issueSupportBtn" href="https://discord.com/channels/1567359173472157759/1567360479486287992" target="_blank" rel="noopener noreferrer" class="btn-secondary">
+                            Go to Support Channel ↗
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- How to Join Section -->
+        <section id="how-to-join" class="section">
+            <div class="container">
+                <div class="section-head">
+                    <span class="kicker">GET STARTED</span>
+                    <h2>How to Join SunlitMC</h2>
+                </div>
+                <div class="two-col">
+                    <div class="panel">
+                        <div>
+                            <span class="kicker">JAVA EDITION • PC / MAC / LINUX</span>
+                            <h2>Join on Java</h2>
+                            <ol class="join-steps" id="javaStepsList"></ol>
+                            <p class="step-meta">Address: <code class="join-java-ip">play.sunlitmc.top</code> &bull; Version: <strong class="join-ver">1.21.11</strong></p>
+                        </div>
+                    </div>
+
+                    <div class="panel">
+                        <div>
+                            <span class="kicker">BEDROCK EDITION • MOBILE / WINDOWS / CONSOLE</span>
+                            <h2>Join on Bedrock</h2>
+                            <ol class="join-steps" id="bedrockStepsList"></ol>
+                            <p class="step-meta">IP &amp; Port: <code class="join-bedrock-ip">play.sunlitmc.top:3045</code> &bull; Version: <strong class="join-ver">1.21.11</strong></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contributors -->
         <section id="community" class="section">
             <div class="container">
-                <span class="kicker">SERVER CONTRIBUTORS</span>
-                <h2>Names & Supporters</h2>
+                <div class="section-head">
+                    <span class="kicker">HALL OF FAME</span>
+                    <h2>Contributors &amp; Supporters</h2>
+                </div>
                 <div class="name-grid" id="highlightsList"></div>
             </div>
         </section>
     </main>
 
-    
+    <!-- Footer -->
     <footer class="footer">
         <div class="container footer-row">
-            <p class="footer-copy">
-                &copy; <span id="bdYear">2026</span> SunlitMC. All rights reserved.
-            </p>
+            <div class="footer-brand">
+                <a href="#" class="brand">
+                    <span class="brand-mark"></span>
+                    Sunlit<span>MC</span>
+                </a>
+                <p class="footer-copy">
+                    &copy; <span id="bdYear">2026</span> <span id="footerBrandCopy">SunlitMC</span>. All rights reserved.
+                </p>
+                <p class="footer-disclaimer" id="footerDisclaimer">Not affiliated with Mojang AB or Microsoft.</p>
+            </div>
             <div class="footer-links">
-                <a id="footerDiscord" href="https://discord.gg/Rm5W3ntsa8" target="_blank" rel="noopener noreferrer">Discord</a>
+                <a href="#join">Join</a>
+                <a href="#store-support">Store</a>
+                <a id="footerBuy" href="https://discord.com/channels/1567359173472157759/1582356305606221835" target="_blank" rel="noopener noreferrer">Buy Ticket</a>
+                <a id="footerSupport" href="https://discord.com/channels/1567359173472157759/1567360479486287992" target="_blank" rel="noopener noreferrer">Support</a>
+                <a id="footerDiscord" href="https://discord.gg/4Bb7ZrKVBk" target="_blank" rel="noopener noreferrer">Discord</a>
                 <a id="footerYoutube" href="https://www.youtube.com/@SunlitMC" target="_blank" rel="noopener noreferrer">YouTube</a>
             </div>
         </div>
