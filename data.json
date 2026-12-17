@@ -1,7 +1,7 @@
 {
   "ticker": {
     "enabled": true,
-    "text": "SunlitMC is LIVE on 1.21.11! Vote daily for crate keys & open a ticket on Discord for store or support."
+    "text": "SunlitMC is LIVE on 1.21.+! Vote daily for crate keys & open a ticket on Discord for store or support."
   },
   "site": {
     "title": "SunlitMC — Official Minecraft Server",
@@ -61,30 +61,30 @@
   "storeItems": [
     {
       "name": "VIP Rank",
-      "quantity": "1x Month",
-      "price": "$2.00",
-      "priceBdt": "৳250",
+      "quantity": "1x Permanent Rank",
+      "price": "$4.99",
+      "priceBdt": "৳550",
       "description": "4 Home sets, 30-min Fly Time, 1 OP Key & custom chat tag."
     },
     {
       "name": "OP Crate Key",
-      "quantity": "10x Key",
-      "price": "$1.00",
-      "priceBdt": "৳100",
-      "description": "Unlock OP CRATE."
+      "quantity": "1x Key",
+      "price": "$1.99",
+      "priceBdt": "৳220",
+      "description": "Unlock high-tier gear, tools, and rare in-game rewards."
     },
     {
       "name": "Fly Time Pack",
       "quantity": "60 Minutes",
       "price": "$1.49",
       "priceBdt": "৳160",
-      "description": "Flight time to build and explore smoothly."
+      "description": "Extra flight time to build and explore smoothly."
     },
     {
       "name": "Server Donation",
       "quantity": "1x Supporter Pack",
       "price": "$3.00",
-      "priceBdt": "৳350",
+      "priceBdt": "৳330",
       "description": "Directly supports hosting, anti-cheat, and community events."
     }
   ],
@@ -103,7 +103,7 @@
     ]
   },
   "highlights": [
-    "Shozon — Shozon — Founder & Developer",
+    "Shozon — Owner & Developer",
     "Active Builders & Traders",
     "Daily Voters & Community Supporters"
   ]
